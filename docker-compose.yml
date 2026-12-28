@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: toko-mini-db
+    environment:
+      POSTGRES_USER: toko
+      POSTGRES_PASSWORD: toko
+      POSTGRES_DB: toko_mini
+    ports:
+      - "5432:5432"
+    volumes:
+      # Berkas .sql di folder ini dijalankan otomatis saat database pertama kali dibuat.
+      - ./db/init:/docker-entrypoint-initdb.d
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
